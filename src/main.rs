@@ -1,6 +1,4 @@
-use std::io
-
-
+use std::io;
 use std::str::FromStr;
 
 fn main() {
