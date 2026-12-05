@@ -2,45 +2,56 @@ use std::io;
 use std::str::FromStr;
 
 fn main() {
-
     println!("Temperature converter");
-    println!("select conversion type");
+    println!("Select conversion type");
 
     loop {
-        println!("Enter \n 1. C -> F \n 2. F -> C ");
+        println!("Enter\n 1. C -> F\n 2. F -> C");
 
-        let mut input = read_line_input();
-        let input: u32 = parse_input::<u32>(input); 
+        let input = read_line_input();
+        let choice: u32 = match parse_input(&input) {
+            Some(num) => num,
+            None => continue,
+        };
 
-        if input == 1 {  
-           let mut c = read_line_input(); 
-           let c = parse_input::<i32>(c); 
+        if choice == 1 {
+            println!("Enter temperature in Celsius:");
+            let raw_c = read_line_input();
+            let c: i32 = match parse_input(&raw_c) {
+                Some(num) => num,
+                None => continue,
+            };
 
-           let f = censius_fahrenheit(c); 
+            let f = celsius_to_fahrenheit(c);
+            println!("{c}C -> {f}F");
+            break;
+        } else if choice == 2 {
+            println!("Enter temperature in Fahrenheit:");
+            let raw_f = read_line_input();
+            let f: i32 = match parse_input(&raw_f) {
+                Some(num) => num,
+                None => continue,
+            };
 
-           println!("{c}C -> {f}F");
-           break
-        } else if input == 2 {  
-          let mut f = read_line_input();
-          let f = parse_input::<i32>(f);
-          
-          let c = censius_fahrenheit(f);
-          
-          println!("{f}F -> {c}C"); 
-          break
-        } else {  
-          continue
+            let c = fahrenheit_to_celsius(f);
+            println!("{f}F -> {c}C");
+            break;
+        } else {
+            println!("Please enter 1 or 2.");
         }
     }
-    
-    
 }
 
-fn fahrenheit_censius(f:i32) -> i32 {
-    let x:i32 = f - 32;
-    let y:i32 = x * 5;
-    let ci32 = y/9;
-    c
+fn fahrenheit_to_celsius(f: i32) -> i32 {
+    let x: i32 = f - 32;
+    let y: i32 = x * 5;
+    y / 9
+}
+
+fn celsius_to_fahrenheit(c: i32) -> i32 {
+    let x: i32 = c * 9;
+    let y: i32 = x / 5;
+    y + 32
 }
 
 fn read_line_input() -> String {
@@ -54,21 +65,14 @@ fn read_line_input() -> String {
 }
 
 fn parse_input<T>(raw: &str) -> Option<T>
-   where
-       T: FromStr,
-   {
-       match raw.trim().parse() {
-           Ok(num) => Some(num),
-           Err(_) => {
-               println!("You must enter a number");
-               None       
-           }   
-       }
+where
+    T: FromStr,
+{
+    match raw.trim().parse() {
+        Ok(num) => Some(num),
+        Err(_) => {
+            println!("You must enter a number");
+            None
+        }
     }
-
-fn censius_fahrenheit(c:i32) -> i32 {   
-    let x:i32 = c * 9;
-    let y:i32 = x / 5;
-    let f:i32 = y + 32;
 }
-
